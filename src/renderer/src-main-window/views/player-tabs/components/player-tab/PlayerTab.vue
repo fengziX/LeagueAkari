@@ -9,7 +9,7 @@
             <div ref="stickySentinelEl" class="h-0 w-full"></div>
 
             <div
-              class="grid grid-cols-1 items-start gap-3 @[1064px]:grid-cols-[300px_minmax(0,1fr)]"
+              class="grid grid-cols-1 items-start gap-3 @[1280px]:grid-cols-[300px_minmax(0,1fr)]"
             >
               <StickyBox v-if="!isCompactLayout" class="w-75" :offset-top="8" :offset-bottom="8">
                 <PlayerTabSidebarContent />
@@ -61,7 +61,7 @@
       :to="playerTabRootEl ?? undefined"
       width="min(320px, calc(100% - 32px))"
       placement="left"
-      class="bg-neutral-900/90! backdrop-blur-xl"
+      class="bg-(--la-card-surface-90)! backdrop-blur-xl"
     >
       <NDrawerContent :native-scrollbar="false" body-content-style="padding: 8px">
         <PlayerTabSidebarContent />

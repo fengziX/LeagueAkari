@@ -179,7 +179,6 @@
           class="flex-1"
           :model-key="selectedItem.id"
           :initial-value="draftContent"
-          :model-uri="`inmemory://league-akari/in-game-send-fixed-text/${selectedItem.id}.txt`"
           variant="plain-text"
           :max-length="contentMaxLength"
           :expanded-title="t('expandedTitle', { title: getDisplayTitle(draftTitle) })"
@@ -255,7 +254,7 @@
 
 <script setup lang="ts">
 import ShortcutSelector from '@main-window/components/ShortcutSelector.vue'
-import SettingsRow from '@renderer-shared/components/SettingsRow.vue'
+import SettingsRow from '@renderer-shared/components/settings-navigation/SettingsRow.vue'
 import { useComponentName } from '@renderer-shared/composables/useComponentName'
 import { useInstance } from '@renderer-shared/shards'
 import { LoggerRenderer } from '@renderer-shared/shards/logger'

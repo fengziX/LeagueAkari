@@ -1,5 +1,6 @@
+import type { MainWindowTarget } from '@renderer-shared/components/settings-navigation/targets'
+import { useNavigateToTarget } from '@renderer-shared/composables/useNavigateToTarget'
 import { useInstance } from '@renderer-shared/shards'
-import { useAkariNavigation } from '@renderer-shared/shards/akari-navigation'
 import { AppCommonRenderer } from '@renderer-shared/shards/app-common'
 import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
 import { LeagueClientUxRenderer } from '@renderer-shared/shards/league-client-ux'
@@ -12,11 +13,9 @@ import { useTranslation } from 'i18next-vue'
 import { DialogReactive, NCheckbox, useDialog } from 'naive-ui'
 import { computed, ref, watch } from 'vue'
 
-import { navigateToSetting } from '@main-window/settings-navigation'
-
 import {
   NEVER_SHOW_BAD_SGP_CONNECTION_SETTING_KEY,
-  SIMPLE_NOTIFICATIONS_RENDERER_ID,
+  SIMPLE_NOTIFICATIONS_RENDERER_NAMESPACE,
   type SimpleNotificationsRendererContext
 } from './context'
 import { useSimpleNotificationsStore } from './store'
@@ -172,7 +171,7 @@ export function watchBadSgpConnectionWarning(context: SimpleNotificationsRendere
   const sgpStore = useSgpStore()
   const dialog = useDialog()
   const appCommonStore = useAppCommonStore()
-  const navigation = useAkariNavigation()
+  const navigateToTarget = useNavigateToTarget<MainWindowTarget>('main-window')
   const neverShowAgainChecked = ref(false)
 
   const { t } = useTranslation(undefined, {
@@ -197,7 +196,7 @@ export function watchBadSgpConnectionWarning(context: SimpleNotificationsRendere
   const saveNeverShowAgain = () => {
     if (neverShowAgainChecked.value) {
       context.settingUtils.set(
-        SIMPLE_NOTIFICATIONS_RENDERER_ID,
+        SIMPLE_NOTIFICATIONS_RENDERER_NAMESPACE,
         NEVER_SHOW_BAD_SGP_CONNECTION_SETTING_KEY,
         true
       )
@@ -209,7 +208,7 @@ export function watchBadSgpConnectionWarning(context: SimpleNotificationsRendere
     async (isBad) => {
       if (isBad) {
         const neverShow = await context.settingUtils.get(
-          SIMPLE_NOTIFICATIONS_RENDERER_ID,
+          SIMPLE_NOTIFICATIONS_RENDERER_NAMESPACE,
           NEVER_SHOW_BAD_SGP_CONNECTION_SETTING_KEY,
           false
         )
@@ -245,7 +244,7 @@ export function watchBadSgpConnectionWarning(context: SimpleNotificationsRendere
           negativeText: t('negativeText'),
           onPositiveClick: () => {
             saveNeverShowAgain()
-            void navigateToSetting(navigation, 'app.basic.preferred-lol-source')
+            void navigateToTarget('app.basic.preferred-lol-source')
             inst?.destroy()
             inst = null
           },

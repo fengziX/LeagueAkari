@@ -6,24 +6,23 @@ import { LoggerRenderer } from '../logger'
 import { PiniaMobxUtilsRenderer } from '../pinia-mobx-utils'
 import { SettingUtilsRenderer } from '../setting-utils'
 import {
-  MAIN_SHARD_NAMESPACE,
+  WINDOW_MANAGER_MAIN_NAMESPACE,
   WINDOW_MANAGER_RENDERER_NAMESPACE,
   type WindowManagerRendererContext
 } from './context'
 import { useWindowManagerStore } from './store'
 import {
-  AkariAuxWindow,
   AkariCdTimerWindow,
   AkariMainWindow,
   AkariOngoingGameWindow,
-  AkariOpggWindow,
+  AkariSecondaryWindow,
   AkariWinRateTeamAlertWindow
 } from './windows'
 
 export {
   AkariCdTimerWindow,
   AkariOngoingGameWindow,
-  AkariOpggWindow,
+  AkariSecondaryWindow,
   AkariWinRateTeamAlertWindow,
   type WindowManagerRendererContext
 }
@@ -35,8 +34,7 @@ export class WindowManagerRenderer implements IAkariShardInitDispose {
   private context: WindowManagerRendererContext
 
   public mainWindow: AkariMainWindow
-  public auxWindow: AkariAuxWindow
-  public opggWindow: AkariOpggWindow
+  public secondaryWindow: AkariSecondaryWindow
   public ongoingGameWindow: AkariOngoingGameWindow
   public cdTimerWindow: AkariCdTimerWindow
   public winRateTeamAlertWindow: AkariWinRateTeamAlertWindow
@@ -54,8 +52,7 @@ export class WindowManagerRenderer implements IAkariShardInitDispose {
     }
 
     this.mainWindow = new AkariMainWindow(this.context)
-    this.auxWindow = new AkariAuxWindow(this.context)
-    this.opggWindow = new AkariOpggWindow(this.context)
+    this.secondaryWindow = new AkariSecondaryWindow(this.context)
     this.ongoingGameWindow = new AkariOngoingGameWindow(this.context)
     this.cdTimerWindow = new AkariCdTimerWindow(this.context)
     this.winRateTeamAlertWindow = new AkariWinRateTeamAlertWindow(this.context)
@@ -63,22 +60,21 @@ export class WindowManagerRenderer implements IAkariShardInitDispose {
 
   async onInit() {
     const store = useWindowManagerStore()
-    await this.context.pm.sync(MAIN_SHARD_NAMESPACE, 'state', store)
-    await this.context.pm.sync(MAIN_SHARD_NAMESPACE, 'settings', store.settings)
+    await this.context.pm.sync(WINDOW_MANAGER_MAIN_NAMESPACE, 'state', store)
+    await this.context.pm.sync(WINDOW_MANAGER_MAIN_NAMESPACE, 'settings', store.settings)
 
     await this.mainWindow.onInit()
-    await this.auxWindow.onInit()
-    await this.opggWindow.onInit()
+    await this.secondaryWindow.onInit()
     await this.ongoingGameWindow.onInit()
     await this.cdTimerWindow.onInit()
     await this.winRateTeamAlertWindow.onInit()
   }
 
   setBackgroundMaterial(value: BackgroundMaterialSetting) {
-    return this.context.setting.set(MAIN_SHARD_NAMESPACE, 'backgroundMaterial', value)
+    return this.context.setting.set(WINDOW_MANAGER_MAIN_NAMESPACE, 'backgroundMaterial', value)
   }
 
   setContentProtection(value: boolean) {
-    return this.context.setting.set(MAIN_SHARD_NAMESPACE, 'contentProtection', value)
+    return this.context.setting.set(WINDOW_MANAGER_MAIN_NAMESPACE, 'contentProtection', value)
   }
 }
