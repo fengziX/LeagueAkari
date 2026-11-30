@@ -3,8 +3,10 @@
 AI agent onboarding guide. Describes the project layout and architecture at a high level.
 
 > **This repository is a fork with local customisations.** Upstream-only knowledge is not enough to
-> change it safely. Read `HANDOVER.md` in the repository root first — it lists what diverges from
-> upstream, where each customisation lives, how builds and releases work here, and the known traps.
+> change it safely. Read `HANDOVER.md` in the repository root first — it forwards to the handover
+> bundle (`0-START-HERE.md` → `4-OPERATIONS.md`), which lists what diverges from upstream, where each
+> customisation lives, how builds and releases work here, and the known traps. Start at
+> `0-START-HERE.md`: it also names the directories you must not read or index.
 
 ---
 
