@@ -124,6 +124,11 @@ Invoke-WebRequest "https://api.github.com/repos/fengziX/LeagueAkari/actions/jobs
 # 返回的是纯文本（不是 zip），grep "error TS" 即可
 ```
 
+> **CI 不跑单元测试。** `ci-release.yml` 只执行 `yarn build`（`tsc` + `vue-tsc` + `electron-vite build`），
+> 从不执行 `yarn test`。所以本仓库里的 `*.test.ts`（包括 `win-rate-team-alert.test.ts`）
+> 目前没有任何自动化在执行 —— 改判定逻辑时不要以为「有单测兜着」。
+> 如需补，给 workflow 加一步 `yarn test` 即可，代价是每轮构建多几十秒。
+
 ### 运行期验证（读日志）
 
 日志在 `<安装目录>\logs\LA_<时间戳>.log`。关键行：
