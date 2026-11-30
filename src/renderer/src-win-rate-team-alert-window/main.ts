@@ -6,7 +6,7 @@ import '@renderer-shared/assets/css/base-styles.css'
 import '@renderer-shared/assets/css/lol-view.css'
 import '@renderer-shared/assets/css/theme-system.css'
 import { i18next } from '@renderer-shared/i18n'
-import { MAIN_SHARD_NAMESPACE } from '@renderer-shared/shards/logger/context'
+import { LOGGER_FACTORY_MAIN_NAMESPACE } from '@renderer-shared/shards/logger/context'
 import I18nextVue from 'i18next-vue'
 import { createPinia } from 'pinia'
 import { createApp } from 'vue'
@@ -26,7 +26,7 @@ function reportToMain(level: 'info' | 'error', message: string) {
     Promise.resolve(
       invoke(
         'akariCall',
-        MAIN_SHARD_NAMESPACE,
+        LOGGER_FACTORY_MAIN_NAMESPACE,
         'log',
         'win-rate-team-alert-window',
         level,

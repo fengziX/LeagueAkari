@@ -6,7 +6,7 @@ import '@renderer-shared/assets/css/base-styles.css'
 import '@renderer-shared/assets/css/lol-view.css'
 import '@renderer-shared/assets/css/theme-system.css'
 import { i18next } from '@renderer-shared/i18n'
-import { MAIN_SHARD_NAMESPACE } from '@renderer-shared/shards/logger/context'
+import { LOGGER_FACTORY_MAIN_NAMESPACE } from '@renderer-shared/shards/logger/context'
 import dayjs from 'dayjs'
 import 'dayjs/locale/zh-cn'
 import duration from 'dayjs/plugin/duration'
@@ -80,7 +80,7 @@ function reportToMain(level: 'info' | 'error', message: string) {
     }
 
     Promise.resolve(
-      invoke('akariCall', MAIN_SHARD_NAMESPACE, 'log', 'secondary-window', level, message)
+      invoke('akariCall', LOGGER_FACTORY_MAIN_NAMESPACE, 'log', 'secondary-window', level, message)
     ).catch(() => {})
   } catch {
     // 记录失败本身不应再抛错

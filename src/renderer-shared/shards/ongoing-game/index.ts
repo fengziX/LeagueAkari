@@ -123,19 +123,19 @@ export class OngoingGameRenderer implements IAkariShardInitDispose {
   }
 
   setWinRateTeamAlertEnabled(value: boolean) {
-    return this._settingUtils.set(MAIN_SHARD_NAMESPACE, 'winRateTeamAlertEnabled', value)
+    return this._settingUtils.set(ONGOING_GAME_MAIN_NAMESPACE, 'winRateTeamAlertEnabled', value)
   }
 
   setWinRateTeamAlertMinWinRate(value: number) {
-    return this._settingUtils.set(MAIN_SHARD_NAMESPACE, 'winRateTeamAlertMinWinRate', value)
+    return this._settingUtils.set(ONGOING_GAME_MAIN_NAMESPACE, 'winRateTeamAlertMinWinRate', value)
   }
 
   setWinRateTeamAlertMinPlayerCount(value: number) {
-    return this._settingUtils.set(MAIN_SHARD_NAMESPACE, 'winRateTeamAlertMinPlayerCount', value)
+    return this._settingUtils.set(ONGOING_GAME_MAIN_NAMESPACE, 'winRateTeamAlertMinPlayerCount', value)
   }
 
   setWinRateTeamAlertMinMatches(value: number) {
-    return this._settingUtils.set(MAIN_SHARD_NAMESPACE, 'winRateTeamAlertMinMatches', value)
+    return this._settingUtils.set(ONGOING_GAME_MAIN_NAMESPACE, 'winRateTeamAlertMinMatches', value)
   }
 
   reload() {
