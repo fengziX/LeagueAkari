@@ -2,6 +2,10 @@
 
 AI agent onboarding guide. Describes the project layout and architecture at a high level.
 
+> **This repository is a fork with local customisations.** Upstream-only knowledge is not enough to
+> change it safely. Read `HANDOVER.md` in the repository root first — it lists what diverges from
+> upstream, where each customisation lives, how builds and releases work here, and the known traps.
+
 ---
 
 ## Overview
@@ -129,14 +133,16 @@ such as `src/renderer/src-secondary-window/shards/`.
 
 ## Windows
 
-There are **4 renderer windows**, each an independent Vite entry:
+This fork ships **5 renderer windows**, each an independent Vite entry. The fifth one is a local
+addition that does not exist upstream — see `HANDOVER.md` before touching it.
 
-| Window       | Entry                                   | Role                                             |
-| ------------ | --------------------------------------- | ------------------------------------------------ |
-| Main         | `src/renderer/src-main-window/`         | Primary UI: player lookup, automation, toolkit   |
-| Secondary    | `src/renderer/src-secondary-window/`    | Current activity, champion select, champion data |
-| Ongoing Game | `src/renderer/src-ongoing-game-window/` | Real-time in-game display                        |
-| CD Timer     | `src/renderer/src-cd-timer-window/`     | Floating cooldown tracker                        |
+| Window              | Entry                                        | Role                                             |
+| ------------------- | -------------------------------------------- | ------------------------------------------------ |
+| Main                | `src/renderer/src-main-window/`              | Primary UI: player lookup, automation, toolkit   |
+| Secondary           | `src/renderer/src-secondary-window/`         | Current activity, champion select, champion data |
+| Ongoing Game        | `src/renderer/src-ongoing-game-window/`      | Real-time in-game display                        |
+| CD Timer            | `src/renderer/src-cd-timer-window/`          | Floating cooldown tracker                        |
+| Win Rate Team Alert | `src/renderer/src-win-rate-team-alert-window/` | Local feature: enemy win-rate team warning popup |
 
 Each window has its own HTML entry, `main.ts`, `NaiveUIProviderApp.vue`, `App.vue`, and shard
 manager. The main window uses Vue Router; the smaller windows usually compose their views directly.
